@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contacto — KHAKSE</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="kg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00D4C8"/>
+      <stop offset="35%" stop-color="#3478F6"/>
+      <stop offset="65%" stop-color="#7856FF"/>
+      <stop offset="85%" stop-color="#D946EF"/>
+      <stop offset="100%" stop-color="#FFB800"/>
+    </linearGradient>
+  </defs>
+  <polygon points="10,16 24,8 24,56 10,48" fill="url(#kg)" opacity="0.92"/>
+  <polygon points="28,12 42,4 36,34 54,18 54,30 34,42 54,50 40,58 28,44" fill="url(#kg)"/>
+</svg><span>KHAKSE</span></a>
+      <button class="menu-toggle" aria-label="Abrir menú">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html" class="">Inicio</a></li>
+        <li><a href="nosotros.html" class="">Nosotros</a></li>
+        <li><a href="ecosistema.html" class="">Ecosistema</a></li>
+        <li><a href="servicios.html" class="">Servicios</a></li>
+        <li><a href="metodologia.html" class="">Metodología</a></li>
+        <li><a href="contacto.html" class="active">Contacto</a></li>
+      </ul>
+      <a href="contacto.html" class="btn btn-primary header-cta">Conversemos</a>
+    </div>
+  </header>
+
+  <main>
+<section class="page-hero">
+  <div class="container">
+    <span class="kicker">Contacto</span>
+    <h1>Conversemos sobre su <span class="gradient-text">próximo reto</span>.</h1>
+    <p class="lead">
+      Cuéntenos brevemente el contexto de su organización y la línea de acompañamiento que le interesa explorar.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid-2">
+      <div class="card">
+        <h3>Envíenos un mensaje</h3>
+        <form id="contactForm" style="margin-top: 18px;">
+          <div class="form-group">
+            <label for="nombre">Nombre completo</label>
+            <input id="nombre" type="text" required placeholder="Tu nombre" />
+          </div>
+          <div class="form-group">
+            <label for="correo">Correo corporativo</label>
+            <input id="correo" type="email" required placeholder="nombre@empresa.com" />
+          </div>
+          <div class="form-group">
+            <label for="linea">Línea de interés</label>
+            <select id="linea">
+              <option>Gobierno y Estrategia</option>
+              <option>Seguridad y Cumplimiento</option>
+              <option>Infraestructura y Continuidad</option>
+              <option>Operación y Soporte</option>
+              <option>Otro requerimiento</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" rows="4" required placeholder="Cuéntanos brevemente tu necesidad..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Enviar consulta</button>
+          <p id="formFeedback" style="display:none; margin-top: 14px; color: var(--claridad); font-size: 0.9rem;">
+            ¡Gracias! Tu mensaje fue registrado correctamente.
+          </p>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Modalidades de contratación</h3>
+        <ul class="clean-list" style="margin-top: 14px;">
+          <li><strong>Proyecto por alcance:</strong> entregables, tiempos y objetivos claramente definidos.</li>
+          <li><strong>Bolsa de horas especializada:</strong> acompañamiento recurrente o asesoría puntual.</li>
+          <li><strong>Servicio gestionado:</strong> operación continua con indicadores y responsabilidades claras.</li>
+          <li><strong>Acompañamiento estratégico:</strong> visión directiva periódica sin crear un cargo interno de inmediato.</li>
+          <li><strong>Atención de incidentes:</strong> intervención focalizada en escenarios críticos acordados.</li>
+        </ul>
+        <div class="info-box" style="margin-top: 28px;">
+          <h4>Ubicación</h4>
+          <p style="font-size: 0.9rem;">Medellín, Colombia</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>KHAKSE</strong> — Transformamos incertidumbre en confianza digital.</div>
+      <div>Medellín, Colombia • © 2026 KHAKSE</div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
