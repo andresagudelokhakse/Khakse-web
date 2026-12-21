@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KHAKSE — Transformamos incertidumbre en confianza digital.</title>
+  <meta name="description" content="KHAKSE: Ecosistema empresarial de tecnología, ingeniería, seguridad, innovación y conocimiento aplicado. Portafolio corporativo basado en KHS-001 DNA y KHS-003 v0.3 Alfa." />
+
+  <!-- Tipografías Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Orbitron:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#111318',
+            'obsidian-deep': '#0B0D11',
+            titanium: '#1E2127',
+            'titanium-light': '#252932',
+            platinum: '#E6E8EC',
+            silver: '#9CA3AF',
+            clarity: '#00D4C8',
+            trust: '#3478F6',
+            intelligence: '#7856FF',
+            innovation: '#D946EF',
+            impact: '#FFB800',
+          },
+          fontFamily: {
+            sans: ['Montserrat', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'Montserrat', 'sans-serif'],
+            wordmark: ['Orbitron', 'Space Grotesk', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-obsidian: #111318;
+      --bg-deep: #0B0D11;
+      --surface-titanium: #1E2127;
+      --text-platinum: #E6E8EC;
+      --text-silver: #9CA3AF;
+      --accent-clarity: #00D4C8;
+      --accent-trust: #3478F6;
+      --accent-intelligence: #7856FF;
+      --accent-innovation: #D946EF;
+      --accent-impact: #FFB800;
+      --khakse-gradient: linear-gradient(90deg, #00D4C8 0%, #3478F6 35%, #7856FF 60%, #D946EF 80%, #FFB800 100%);
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-platinum);
+      overflow-x: hidden;
+    }
+
+    .text-khakse-gradient {
+      background: var(--khakse-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .bg-khakse-gradient {
+      background: var(--khakse-gradient);
+    }
+
+    .border-khakse-subtle {
+      border: 1px solid rgba(230, 232, 236, 0.11);
+    }
+
+    .glass-nav {
+      background: rgba(11, 13, 17, 0.8);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(230, 232, 236, 0.08);
+    }
+
+    .arch-grid {
+      background-image:
+        linear-gradient(to right, rgba(230, 232, 236, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(230, 232, 236, 0.03) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+
+    .divider-spectrum {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(0,212,200,0.4) 20%, rgba(52,120,246,0.45) 45%, rgba(120,86,255,0.45) 65%, rgba(217,70,239,0.4) 82%, rgba(255,184,0,0.4) 95%, transparent 100%);
+    }
+
+    /* Animaciones suaves del isotipo y luz */
+    @keyframes prismFloat {
+      0%, 100% {
+        transform: translateY(0px);
+        filter: drop-shadow(0 0 28px rgba(52, 120, 246, 0.28));
+      }
+      50% {
+        transform: translateY(-7px);
+        filter: drop-shadow(0 0 44px rgba(120, 86, 255, 0.38));
+      }
+    }
+    .prism-animate {
+      animation: prismFloat 6s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 0.8; }
+    }
+    .glow-pulse {
+      animation: pulseGlow 5s ease-in-out infinite;
+    }
+
+    /* Tarjetas Titanio */
+    .card-titanium {
+      background-color: var(--surface-titanium);
+      border: 1px solid rgba(230, 232, 236, 0.11);
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card-titanium:hover {
+      border-color: rgba(0, 212, 200, 0.42);
+      transform: translateY(-2px);
+      box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Reveal en scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Filtros y pestañas */
+    .tab-btn.active {
+      background: linear-gradient(90deg, rgba(0, 212, 200, 0.16), rgba(52, 120, 246, 0.18));
+      border-color: #00D4C8;
+      color: #E6E8EC;
+    }
+
+    /* Acordeón */
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, opacity 0.3s ease;
+      opacity: 0;
+    }
+    .accordion-item.open .accordion-content {
+      max-height: 320px;
+      opacity: 1;
+    }
+    .accordion-item.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Wordmark */
+    .khakse-wordmark {
+      letter-spacing: 0.24em;
+    }
+
+    /* Eslabón activo en La Cadena */
+    .chain-node.active {
+      border-color: #00D4C8;
+      background: linear-gradient(135deg, rgba(0,212,200,0.16), rgba(52,120,246,0.16));
+      color: #E6E8EC;
+      box-shadow: 0 0 22px -6px rgba(0, 212, 200, 0.45);
+    }
+
+    .modal-backdrop {
+      background: rgba(5, 7, 10, 0.8);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-clarity/30 selection:text-platinum">
+
+  <!-- ======================= 1. NAVBAR ======================= -->
+  <header class="fixed top-0 inset-x-0 z-50 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Logo KHAKSE -->
+        <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+          <svg class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Isotipo KHAKSE">
+            <defs>
+              <linearGradient id="navLeft" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#00D4C8" />
+                <stop offset="100%" stop-color="#3478F6" />
+              </linearGradient>
+              <linearGradient id="navMid" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#00D4C8" />
+                <stop offset="55%" stop-color="#3478F6" />
+                <stop offset="100%" stop-color="#7856FF" />
+              </linearGradient>
+              <linearGradient id="navTopRight" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0%" stop-color="#3478F6" />
+                <stop offset="55%" stop-color="#D946EF" />
+                <stop offset="100%" stop-color="#FFB800" />
+              </linearGradient>
+              <linearGradient id="navBotRight" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#7856FF" />
+                <stop offset="65%" stop-color="#D946EF" />
+                <stop offset="100%" stop-color="#FFB800" />
+              </linearGradient>
+            </defs>
+            <polygon points="18,30 40,18 40,102 18,90" fill="url(#navLeft)" opacity="0.95" />
+            <polygon points="44,15 58,8 58,112 44,104" fill="url(#navMid)" />
+            <line x1="58" y1="8" x2="58" y2="112" stroke="#E6E8EC" stroke-opacity="0.72" stroke-width="1.4" />
+            <polygon points="58,52 98,28 104,40 68,62" fill="url(#navTopRight)" />
+            <polygon points="90,22 104,28 98,38 86,32" fill="#FFB800" opacity="0.95" />
+            <polygon points="58,64 102,88 94,102 58,80" fill="url(#navBotRight)" />
+          </svg>
+          <span class="font-wordmark font-semibold text-platinum text-base sm:text-lg khakse-wordmark flex items-center">
+            KH<span class="inline-flex items-center justify-center -ml-1 mr-1">
+              <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3L22 20H18.4L12 8.8L5.6 20H2L12 3Z" fill="#E6E8EC" />
+                <polygon points="12,13 15.2,19.2 8.8,19.2" fill="url(#navTopRight)" />
+              </svg>
+            </span>KSE
+          </span>
+        </a>
+
+        <!-- Enlaces Desktop -->
+        <nav class="hidden lg:flex items-center gap-7 text-xs font-medium tracking-wider uppercase text-silver">
+          <a href="#nosotros" class="hover:text-platinum transition-colors">Nosotros</a>
+          <a href="#ecosistema" class="hover:text-platinum transition-colors">Ecosistema</a>
+          <a href="#servicios" class="hover:text-platinum transition-colors">Servicios</a>
+          <a href="#madurez" class="hover:text-platinum transition-colors">Madurez</a>
+          <a href="#metodologia" class="hover:text-platinum transition-colors">Metodología</a>
+          <a href="#contacto" class="hover:text-platinum transition-colors">Contacto</a>
+        </nav>
+
+        <!-- CTA y Menú móvil -->
+        <div class="flex items-center gap-3">
+          <a href="#contacto" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs font-semibold tracking-wider uppercase text-obsidian bg-khakse-gradient hover:opacity-95 transition-opacity shadow-lg shadow-trust/20">
+            Conversemos
+          </a>
+          <button id="mobileMenuBtn" class="lg:hidden p-2.5 rounded-lg border-khakse-subtle text-platinum hover:bg-titanium transition-colors" aria-label="Abrir menú">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menú móvil desplegable -->
+      <div id="mobileMenu" class="hidden lg:hidden pb-5 pt-2 border-t border-platinum/10">
+        <div class="flex flex-col gap-1 text-sm font-medium text-silver">
+          <a href="#nosotros" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-titanium hover:text-platinum">Nosotros</a>
+          <a href="#ecosistema" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-titanium hover:text-platinum">Ecosistema</a>
+          <a href="#servicios" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-titanium hover:text-platinum">Servicios</a>
+          <a href="#madurez" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-titanium hover:text-platinum">Madurez</a>
+          <a href="#metodologia" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-titanium hover:text-platinum">Metodología</a>
+          <a href="#contacto" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-titanium hover:text-platinum">Contacto</a>
+          <a href="#contacto" class="mobile-link mt-2 text-center px-4 py-3 rounded-lg text-xs font-semibold uppercase tracking-wider text-obsidian bg-khakse-gradient">Conversemos</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================= 2. HERO ======================= -->
+    <section id="inicio" class="relative min-h-screen flex flex-col justify-center pt-24 pb-12 overflow-hidden arch-grid bg-obsidian-deep">
+      <!-- Orbes ambientales difusos -->
+      <div class="pointer-events-none absolute top-16 -left-32 w-[28rem] h-[28rem] rounded-full bg-clarity/12 blur-[125px] glow-pulse"></div>
+      <div class="pointer-events-none absolute top-1/3 -right-32 w-[30rem] h-[30rem] rounded-full bg-intelligence/14 blur-[135px] glow-pulse"></div>
+      <div class="pointer-events-none absolute bottom-0 left-1/3 w-[24rem] h-[16rem] rounded-full bg-impact/8 blur-[110px]"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1 flex flex-col justify-center">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          <!-- Copy principal -->
+          <div class="lg:col-span-7 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-titanium/90 border-khakse-subtle mb-6">
+              <span class="w-2 h-2 rounded-full bg-clarity"></span>
+              <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-silver">
+                Ecosistema Tecnológico &amp; Seguridad Digital
+              </span>
+            </div>
+
+            <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-[3.7rem] leading-[1.07] tracking-tight text-platinum mb-6">
+              Transformamos incertidumbre en
+              <span class="text-khakse-gradient">confianza digital.</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-silver leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+              Ecosistema empresarial de tecnología, ingeniería, seguridad, innovación y conocimiento aplicado. Conectamos estrategia y ejecución para convertir escenarios complejos en decisiones comprensibles, defendibles y sostenibles.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+              <a href="#servicios" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl text-sm font-semibold text-obsidian bg-khakse-gradient hover:opacity-95 transition-all shadow-lg shadow-trust/25">
+                Explorar Servicios
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </a>
+              <a href="#ecosistema" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl text-sm font-semibold text-platinum bg-titanium hover:bg-titanium-light border-khakse-subtle transition-colors">
+                Conocer KHALUX
+              </a>
+            </div>
+          </div>
+
+          <!-- Isotipo Hero SVG Prismático -->
+          <div class="lg:col-span-5 flex flex-col items-center justify-center">
+            <div class="relative w-64 h-64 sm:w-80 sm:h-80 flex items-center justify-center">
+              <div class="absolute inset-4 rounded-full border border-platinum/10"></div>
+              <div class="absolute inset-0 rounded-full border border-dashed border-clarity/20"></div>
+              <svg class="w-52 h-52 sm:w-64 sm:h-64 prism-animate" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Isotipo prismático KHAKSE">
+                <defs>
+                  <linearGradient id="heroCyanBlue" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#00D4C8" />
+                    <stop offset="100%" stop-color="#1E5AE0" />
+                  </linearGradient>
+                  <linearGradient id="heroMidBeam" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#00D4C8" />
+                    <stop offset="45%" stop-color="#3478F6" />
+                    <stop offset="100%" stop-color="#7856FF" />
+                  </linearGradient>
+                  <linearGradient id="heroUpperK" x1="0" y1="1" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#00D4C8" />
+                    <stop offset="45%" stop-color="#7856FF" />
+                    <stop offset="100%" stop-color="#FFB800" />
+                  </linearGradient>
+                  <linearGradient id="heroLowerK" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#3478F6" />
+                    <stop offset="50%" stop-color="#D946EF" />
+                    <stop offset="100%" stop-color="#FFB800" />
+                  </linearGradient>
+                  <linearGradient id="heroBeamLine" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#7856FF" stop-opacity="0" />
+                    <stop offset="40%" stop-color="#D946EF" />
+                    <stop offset="70%" stop-color="#FFB800" />
+                    <stop offset="100%" stop-color="#00D4C8" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <polygon points="34,54 72,32 72,188 34,166" fill="url(#heroCyanBlue)" opacity="0.94" />
+                <polygon points="34,54 72,32 58,92" fill="#00D4C8" opacity="0.32" />
+                <polygon points="82,26 106,12 106,208 82,194" fill="url(#heroMidBeam)" />
+                <polygon points="82,26 106,12 92,76" fill="#E6E8EC" opacity="0.18" />
+                <line x1="106" y1="6" x2="106" y2="214" stroke="#E6E8EC" stroke-opacity="0.88" stroke-width="2" />
+                <polygon points="106,96 174,56 184,74 124,112" fill="url(#heroUpperK)" />
+                <polygon points="154,44 184,56 174,72 146,58" fill="#FFB800" opacity="0.96" />
+                <polygon points="106,114 184,162 170,184 106,144" fill="url(#heroLowerK)" />
+                <polygon points="150,141 184,162 170,184 138,162" fill="#D946EF" opacity="0.55" />
+                <line x1="106" y1="194" x2="216" y2="176" stroke="url(#heroBeamLine)" stroke-width="2.2" />
+              </svg>
+            </div>
+            <div class="text-center mt-2">
+              <div class="font-wordmark font-semibold text-platinum text-2xl sm:text-3xl khakse-wordmark flex items-center justify-center">
+                KH<span class="inline-flex items-center -ml-0.5 mr-1">
+                  <svg class="w-6 h-6 sm:w-7 sm:h-7" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 3L22 20H18.4L12 8.8L5.6 20H2L12 3Z" fill="#E6E8EC" />
+                    <polygon points="12,13 15.2,19.2 8.8,19.2" fill="url(#heroUpperK)" />
+                  </svg>
+                </span>KSE
+              </div>
+              <p class="mt-2 text-[10px] sm:text-xs font-medium tracking-[0.22em] uppercase text-khakse-gradient">
+                Transformamos incertidumbre en confianza digital.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barra inferior con los 3 pilares clave -->
+        <div class="mt-14 pt-8 border-t border-platinum/10 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+          <div class="flex items-start gap-3.5 p-4 rounded-xl bg-titanium/65 border-khakse-subtle">
+            <div class="w-9 h-9 rounded-lg bg-clarity/15 text-clarity flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-sm font-semibold text-platinum">Evidencia sobre opinión</h3>
+              <p class="text-xs text-silver mt-0.5 leading-relaxed">Decisiones sustentadas en hechos verificables y trazables.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3.5 p-4 rounded-xl bg-titanium/65 border-khakse-subtle">
+            <div class="w-9 h-9 rounded-lg bg-trust/15 text-trust flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-sm font-semibold text-platinum">Arquitectura antes que implementación</h3>
+              <p class="text-xs text-silver mt-0.5 leading-relaxed">Comprendemos contexto y dependencias antes de desplegar.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3.5 p-4 rounded-xl bg-titanium/65 border-khakse-subtle">
+            <div class="w-9 h-9 rounded-lg bg-intelligence/15 text-intelligence flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-sm font-semibold text-platinum">Seguridad desde el diseño</h3>
+              <p class="text-xs text-silver mt-0.5 leading-relaxed">Controles proporcionales integrados en cada eslabón.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider-spectrum"></div>
+
+    <!-- ======================= 3. QUIÉNES SOMOS & LA CADENA ======================= -->
+    <section id="nosotros" class="py-20 sm:py-24 bg-obsidian">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12 reveal">
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-clarity">01 · KHS-001 DNA</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-platinum mt-2 leading-tight">
+            KHAKSE es la casa. Sus unidades son eslabones de una misma cadena.
+          </h2>
+          <p class="text-silver text-sm sm:text-base leading-relaxed mt-4">
+            Somos un ecosistema empresarial de tecnología, ingeniería, seguridad, innovación y conocimiento aplicado. La confianza digital no depende de una sola pieza: aparece cuando cada eslabón trabaja como sistema.
+          </p>
+        </div>
+
+        <!-- Visual interactivo de La Cadena -->
+        <div class="card-titanium rounded-2xl p-6 sm:p-8 mb-14 reveal">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <h3 class="font-display font-semibold text-base sm:text-lg text-platinum">La Cadena de Valor KHAKSE</h3>
+            <span class="text-[11px] uppercase tracking-wider text-silver">Haz clic en cada eslabón para explorar su aporte</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3" id="chainNodes"></div>
+          <div id="chainDetail" class="mt-5 p-4 rounded-xl bg-obsidian/70 border border-platinum/10"></div>
+        </div>
+
+        <!-- Grid de los 9 principios de entrega -->
+        <div class="reveal">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="font-display font-semibold text-xl text-platinum">9 Principios de entrega</h3>
+            <span class="text-[11px] uppercase tracking-wider text-silver">KHS-003 · Propuesta de valor</span>
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" id="principlesGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider-spectrum"></div>
+
+    <!-- ======================= 4. ECOSISTEMA KHAKSE ======================= -->
+    <section id="ecosistema" class="py-20 sm:py-24 bg-obsidian-deep arch-grid">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12 reveal">
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-intelligence">02 · Ecosistema KHAKSE</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-platinum mt-2">
+            Productos y marcas especializadas
+          </h2>
+          <p class="text-silver text-sm sm:text-base mt-3 leading-relaxed">
+            Ninguna unidad existe por conveniencia comercial. Cada eslabón debe justificar qué capacidad aporta, qué problema real resuelve y cómo fortalece el ecosistema.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+          <!-- KHALUX -->
+          <article class="lg:col-span-8 card-titanium rounded-2xl p-6 sm:p-8 flex flex-col justify-between reveal relative overflow-hidden">
+            <div class="absolute top-0 inset-x-0 h-1 bg-khakse-gradient"></div>
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div>
+                  <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-clarity">MGA-DCA · Metadata Governance &amp; Database Change Audit</span>
+                  <h3 class="font-display font-bold text-2xl sm:text-3xl text-platinum mt-1">KHALUX</h3>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-impact/15 text-impact border border-impact/35">
+                  <span class="w-1.5 h-1.5 rounded-full bg-impact"></span>
+                  Pre-Alpha · Sprint 1
+                </span>
+              </div>
+
+              <p class="text-sm sm:text-base text-silver leading-relaxed mb-6">
+                Plataforma de auditoría estructural de bases de datos orientada a identificar, comparar y documentar cambios mediante evidencia objetiva y reproducible. Primer incremento ejecutable del <span class="text-platinum font-medium">Comparison Engine</span>.
+              </p>
+
+              <div class="grid sm:grid-cols-2 gap-4 mb-6">
+                <div class="p-4 rounded-xl bg-obsidian/70 border-khakse-subtle">
+                  <h4 class="text-xs font-semibold uppercase tracking-wider text-clarity mb-2">Problema que resuelve</h4>
+                  <p class="text-xs text-silver leading-relaxed">
+                    Bases de datos con años de personalizaciones, hotfixes y cambios no documentados. Permite responder con evidencia: <em class="text-platinum">¿qué cambió realmente frente a la línea base?</em>
+                  </p>
+                </div>
+                <div class="p-4 rounded-xl bg-obsidian/70 border-khakse-subtle">
+                  <h4 class="text-xs font-semibold uppercase tracking-wider text-trust mb-2">Propuesta de valor</h4>
+                  <p class="text-xs text-silver leading-relaxed">
+                    Entrega evidencia técnica verificable para soportar auditorías, procesos de actualización, análisis de desviaciones y gestión del cambio con trazabilidad completa.
+                  </p>
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-3 mb-6">
+                <div class="px-4 py-3 rounded-xl bg-obsidian/55 border-khakse-subtle">
+                  <span class="text-[10px] uppercase tracking-wider text-silver block">Baseline canónica actual</span>
+                  <code class="text-xs text-clarity font-mono font-semibold break-all">MGA_BASELINE_DACPAC_202608</code>
+                </div>
+                <div class="px-4 py-3 rounded-xl bg-obsidian/55 border-khakse-subtle">
+                  <span class="text-[10px] uppercase tracking-wider text-silver block">Primera base objetivo</span>
+                  <code class="text-xs text-platinum font-mono font-semibold">RH_AVSA</code>
+                  <span class="text-[10px] text-silver block mt-0.5">(conexión aún fuera del incremento offline actual)</span>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="px-3 py-1 rounded-md text-xs font-medium bg-obsidian text-platinum border-khakse-subtle">.NET</span>
+                <span class="px-3 py-1 rounded-md text-xs font-medium bg-obsidian text-platinum border-khakse-subtle">SQL Server</span>
+                <span class="px-3 py-1 rounded-md text-xs font-medium bg-obsidian text-platinum border-khakse-subtle">Windows Integrated Auth</span>
+                <span class="px-3 py-1 rounded-md text-xs font-medium bg-obsidian text-platinum border-khakse-subtle">JSON</span>
+                <span class="px-3 py-1 rounded-md text-xs font-medium bg-obsidian text-platinum border-khakse-subtle">SHA-256</span>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-impact/8 border border-impact/25">
+              <div class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-impact shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <div>
+                  <h4 class="text-xs font-semibold uppercase tracking-wider text-impact">Qué no prometemos todavía</h4>
+                  <p class="text-xs text-silver mt-1 leading-relaxed">
+                    KHALUX no se presenta en esta versión como una plataforma terminada, certificada o lista para despliegue masivo. Su presencia en este portafolio representa una línea de producto real en desarrollo, respaldada por arquitectura, documentación y un caso de validación definido.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- KHANDREVA -->
+          <article class="lg:col-span-4 card-titanium rounded-2xl p-6 sm:p-8 flex flex-col justify-between reveal relative overflow-hidden">
+            <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-intelligence via-innovation to-impact"></div>
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-innovation">En definición</span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-intelligence/15 text-intelligence border border-intelligence/35">
+                  Concepto en construcción
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-2xl sm:text-3xl text-platinum mb-4">KHANDREVA</h3>
+              <p class="text-sm text-silver leading-relaxed mb-6">
+                Unidad en definición estratégica dentro de la arquitectura de marcas del ecosistema KHAKSE. En esta versión Alfa <span class="text-platinum">no se le asigna un portafolio comercial ni capacidades específicas</span> hasta contar con evidencia y definición suficiente.
+              </p>
+              <div class="p-4 rounded-xl bg-obsidian/65 border-khakse-subtle">
+                <h4 class="text-xs font-semibold uppercase tracking-wider text-silver mb-2">Criterios de activación (KHS-001)</h4>
+                <ul class="space-y-2 text-xs text-silver">
+                  <li class="flex items-start gap-2"><span class="text-innovation">•</span> Problema suficientemente diferenciado</li>
+                  <li class="flex items-start gap-2"><span class="text-innovation">•</span> Capacidades reales o plan concreto</li>
+                  <li class="flex items-start gap-2"><span class="text-innovation">•</span> Papel claro dentro de la cadena KHAKSE</li>
+                  <li class="flex items-start gap-2"><span class="text-innovation">•</span> Propuesta de valor validada</li>
+                </ul>
+              </div>
+            </div>
+            <div class="mt-6 pt-4 border-t border-platinum/10 flex items-center justify-between text-xs text-silver">
+              <span>Estado</span>
+              <span class="font-semibold text-platinum">Definición estratégica</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider-spectrum"></div>
+
+    <!-- ======================= 5. LÍNEAS DE SERVICIO ======================= -->
+    <section id="servicios" class="py-20 sm:py-24 bg-obsidian">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-8 reveal">
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-trust">03 · Líneas de Servicio (KHS-003)</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-platinum mt-2">
+            9 líneas construidas desde capacidades comprobadas
+          </h2>
+          <p class="text-silver text-sm sm:text-base mt-3">
+            Filtra por categoría o selecciona cualquier tarjeta para abrir su alcance detallado y resultado esperado.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5 mb-8 reveal" id="serviceFilters">
+          <button data-filter="all" class="tab-btn active px-4 py-2 rounded-lg text-xs font-semibold border border-platinum/15 text-silver hover:text-platinum transition-all">Todas (9)</button>
+          <button data-filter="gobierno" class="tab-btn px-4 py-2 rounded-lg text-xs font-semibold border border-platinum/15 text-silver hover:text-platinum transition-all">Estrategia &amp; Gobierno</button>
+          <button data-filter="seguridad" class="tab-btn px-4 py-2 rounded-lg text-xs font-semibold border border-platinum/15 text-silver hover:text-platinum transition-all">Seguridad &amp; Perímetro</button>
+          <button data-filter="infra" class="tab-btn px-4 py-2 rounded-lg text-xs font-semibold border border-platinum/15 text-silver hover:text-platinum transition-all">Infraestructura &amp; Datos</button>
+          <button data-filter="operacion" class="tab-btn px-4 py-2 rounded-lg text-xs font-semibold border border-platinum/15 text-silver hover:text-platinum transition-all">Operación &amp; Automatización</button>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <div class="divider-spectrum"></div>
+
+    <!-- ======================= 6. MODELO DE MADUREZ ======================= -->
+    <section id="madurez" class="py-20 sm:py-24 bg-obsidian-deep">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-10 reveal">
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-innovation">04 · Transparencia operativa</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-platinum mt-2">
+            Modelo de Madurez de Capacidades
+          </h2>
+          <p class="text-silver text-sm sm:text-base mt-3 leading-relaxed">
+            Para evitar sobreprometer, clasificamos nuestras ofertas en tres niveles explícitos según la experiencia real demostrable del equipo.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8 reveal">
+          <button data-level="A" class="maturity-btn text-left p-5 rounded-2xl bg-titanium border-2 border-clarity transition-all">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-display font-bold text-2xl text-clarity">Nivel A</span>
+              <span class="text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-clarity/15 text-clarity font-semibold">Consolidada</span>
+            </div>
+            <h3 class="text-sm font-semibold text-platinum">Capacidad consolidada</h3>
+            <p class="text-xs text-silver mt-1">Experiencia real demostrable; se oferta con responsabilidad.</p>
+          </button>
+
+          <button data-level="B" class="maturity-btn text-left p-5 rounded-2xl bg-titanium border border-platinum/15 hover:border-trust/60 transition-all">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-display font-bold text-2xl text-trust">Nivel B</span>
+              <span class="text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-trust/15 text-trust font-semibold">Complementaria</span>
+            </div>
+            <h3 class="text-sm font-semibold text-platinum">Capacidad complementaria</h3>
+            <p class="text-xs text-silver mt-1">Alcances concretos y apoyo de aliados cuando aplica.</p>
+          </button>
+
+          <button data-level="C" class="maturity-btn text-left p-5 rounded-2xl bg-titanium border border-platinum/15 hover:border-impact/60 transition-all">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-display font-bold text-2xl text-impact">Nivel C</span>
+              <span class="text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-impact/15 text-impact font-semibold">Roadmap</span>
+            </div>
+            <h3 class="text-sm font-semibold text-platinum">Roadmap estratégico</h3>
+            <p class="text-xs text-silver mt-1">En desarrollo; no se vende todavía como servicio maduro.</p>
+          </button>
+        </div>
+
+        <div id="maturityPanel" class="card-titanium rounded-2xl p-6 sm:p-8 reveal"></div>
+      </div>
+    </section>
+
+    <div class="divider-spectrum"></div>
+
+    <!-- ======================= 7. METODOLOGÍA ======================= -->
+    <section id="metodologia" class="py-20 sm:py-24 bg-obsidian">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12 reveal">
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-clarity">05 · Cómo Trabajamos</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-platinum mt-2">
+            Metodología de 7 fases
+          </h2>
+          <p class="text-silver text-sm sm:text-base mt-3">
+            Un recorrido estructurado desde la incertidumbre hacia la confianza digital sostenible.
+          </p>
+        </div>
+
+        <div class="overflow-x-auto pb-4 mb-6 reveal">
+          <div class="flex items-center justify-between min-w-[720px] gap-2" id="stepperNav"></div>
+        </div>
+        <div id="stepperDetail" class="card-titanium rounded-2xl p-6 sm:p-8 reveal"></div>
+      </div>
+    </section>
+
+    <div class="divider-spectrum"></div>
+
+    <!-- ======================= 8. CASOS Y CONTRATACIÓN ======================= -->
+    <section id="casos" class="py-20 sm:py-24 bg-obsidian-deep">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-7 reveal">
+            <span class="text-xs font-semibold uppercase tracking-[0.2em] text-impact">06 · Casos de Aplicación</span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-platinum mt-2 mb-6">
+              5 escenarios reales de intervención
+            </h2>
+            <div class="space-y-3" id="casesAccordion"></div>
+          </div>
+
+          <div class="lg:col-span-5 reveal">
+            <div class="card-titanium rounded-2xl p-6 sm:p-7">
+              <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-clarity">Modalidades</span>
+              <h3 class="font-display font-semibold text-xl text-platinum mt-1 mb-5">Formas de contratación</h3>
+              <ul class="space-y-4 text-sm" id="contractModels"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider-spectrum"></div>
+
+    <!-- ======================= 9. CONTACTO Y FOOTER ======================= -->
+    <section id="contacto" class="py-20 sm:py-24 bg-obsidian relative overflow-hidden">
+      <div class="pointer-events-none absolute -bottom-24 left-1/2 -translate-x-1/2 w-[40rem] h-[20rem] rounded-full bg-trust/10 blur-[120px]"></div>
+
+      <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12 reveal">
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-clarity">07 · Conversemos</span>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl text-platinum mt-3 leading-tight">
+            La confianza no se impone.<br />
+            <span class="text-khakse-gradient">Se construye.</span>
+          </h2>
+          <p class="text-silver text-sm sm:text-base max-w-2xl mx-auto mt-4">
+            Cuéntanos qué entorno necesitas evaluar, asegurar o evolucionar. Responderemos con criterio técnico claro y sin sobreprometer.
+          </p>
+        </div>
+
+        <form id="contactForm" class="card-titanium rounded-2xl p-6 sm:p-10 reveal space-y-6" novalidate>
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="nombre" class="block text-xs font-semibold uppercase tracking-wider text-silver mb-2">Nombre completo *</label>
+              <input id="nombre" type="text" required placeholder="Ej. Andrés Agudelo" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-platinum/15 text-platinum text-sm placeholder:text-silver/45 focus:outline-none focus:border-clarity transition-colors" />
+            </div>
+            <div>
+              <label for="empresa" class="block text-xs font-semibold uppercase tracking-wider text-silver mb-2">Organización *</label>
+              <input id="empresa" type="text" required placeholder="Nombre de tu empresa" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-platinum/15 text-platinum text-sm placeholder:text-silver/45 focus:outline-none focus:border-clarity transition-colors" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-silver mb-2">Correo corporativo *</label>
+              <input id="email" type="email" required placeholder="nombre@empresa.com" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-platinum/15 text-platinum text-sm placeholder:text-silver/45 focus:outline-none focus:border-clarity transition-colors" />
+            </div>
+            <div>
+              <label for="modalidad" class="block text-xs font-semibold uppercase tracking-wider text-silver mb-2">Modalidad de interés</label>
+              <select id="modalidad" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-platinum/15 text-platinum text-sm focus:outline-none focus:border-clarity transition-colors">
+                <option value="Proyecto por alcance">Proyecto por alcance</option>
+                <option value="Bolsa de horas especializada">Bolsa de horas especializada</option>
+                <option value="Servicio gestionado">Servicio gestionado</option>
+                <option value="Acompañamiento estratégico">Acompañamiento estratégico</option>
+                <option value="Atención de incidentes">Atención de incidentes</option>
+                <option value="Información sobre KHALUX (Pre-Alpha)">Información sobre KHALUX (Pre-Alpha)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="mensaje" class="block text-xs font-semibold uppercase tracking-wider text-silver mb-2">Contexto breve del reto *</label>
+            <textarea id="mensaje" rows="4" required placeholder="Describe brevemente la situación actual, la plataforma o el objetivo..." class="w-full px-4 py-3 rounded-xl bg-obsidian border border-platinum/15 text-platinum text-sm placeholder:text-silver/45 focus:outline-none focus:border-clarity transition-colors resize-none"></textarea>
+          </div>
+
+          <div id="formError" class="hidden p-3.5 rounded-xl bg-impact/12 border border-impact/35 text-xs text-impact"></div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+            <p class="text-xs text-silver">Puedes conectar este formulario a Formspree, EmailJS o tu backend al publicar.</p>
+            <button type="submit" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl text-sm font-semibold text-obsidian bg-khakse-gradient hover:opacity-95 transition-opacity shadow-lg shadow-trust/25">
+              Enviar solicitud
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-7-7l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+
+          <div id="formSuccess" class="hidden p-4 rounded-xl bg-clarity/12 border border-clarity/35 text-sm text-platinum flex items-start gap-3">
+            <svg class="w-5 h-5 text-clarity shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <div>
+              <p class="font-semibold text-clarity">Solicitud validada y recibida.</p>
+              <p class="text-xs text-silver mt-0.5" id="formSuccessText"></p>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-obsidian-deep border-t border-platinum/10 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex flex-col sm:flex-row items-center gap-3">
+          <span class="font-wordmark font-semibold text-platinum text-base khakse-wordmark">KHAKSE</span>
+          <span class="hidden sm:inline text-silver/40">|</span>
+          <span class="text-xs text-silver">La confianza no se impone. Se construye.</span>
+        </div>
+
+        <nav class="flex flex-wrap justify-center gap-5 text-xs text-silver">
+          <a href="#nosotros" class="hover:text-platinum transition-colors">Nosotros</a>
+          <a href="#ecosistema" class="hover:text-platinum transition-colors">Ecosistema</a>
+          <a href="#servicios" class="hover:text-platinum transition-colors">Servicios</a>
+          <a href="#madurez" class="hover:text-platinum transition-colors">Madurez</a>
+          <a href="#metodologia" class="hover:text-platinum transition-colors">Metodología</a>
+        </nav>
+
+        <div class="flex items-center gap-1.5" title="Paleta oficial KHAKSE">
+          <span class="w-3 h-3 rounded-full bg-clarity"></span>
+          <span class="w-3 h-3 rounded-full bg-trust"></span>
+          <span class="w-3 h-3 rounded-full bg-intelligence"></span>
+          <span class="w-3 h-3 rounded-full bg-innovation"></span>
+          <span class="w-3 h-3 rounded-full bg-impact"></span>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-6 border-t border-platinum/5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-silver">
+        <p>Portafolio Corporativo · KHS-003 v0.3 Alfa · Basado en KHS-001 DNA</p>
+        <p>© 2026 KHAKSE · Todos los derechos reservados</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL DE DETALLE DE SERVICIO -->
+  <div id="serviceModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="card-titanium rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 relative">
+      <button id="closeModalBtn" class="absolute top-4 right-4 p-2 rounded-lg text-silver hover:text-platinum hover:bg-obsidian transition-colors" aria-label="Cerrar detalle">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- SCRIPT -->
+  <script>
+    const chain = [
+      { id: 1, name: 'Estrategia', color: '#00D4C8', desc: 'Alinea las decisiones tecnológicas, inversiones y prioridades con los objetivos reales del negocio.' },
+      { id: 2, name: 'Arquitectura', color: '#3478F6', desc: 'Define estructura, dependencias y estándares antes de desplegar o modificar plataformas críticas.' },
+      { id: 3, name: 'Seguridad', color: '#7856FF', desc: 'Integra controles proporcionales, SGSI, identidades y reducción de riesgo desde el diseño.' },
+      { id: 4, name: 'Infraestructura', color: '#00D4C8', desc: 'Sostiene la operación sobre entornos cloud, híbridos, redes y plataformas de alta disponibilidad.' },
+      { id: 5, name: 'Datos', color: '#D946EF', desc: 'Asegura gobierno técnico, integridad estructural, trazabilidad y evidencia confiable para decidir.' },
+      { id: 6, name: 'Operación', color: '#FFB800', desc: 'Convierte la estrategia en estabilidad mediante observabilidad, soporte, SLA y mejora continua.' }
+    ];
+
+    const principles = [
+      { title: 'Evidencia sobre opinión', color: '#00D4C8', desc: 'Hechos verificables antes que intuiciones.' },
+      { title: 'Arquitectura antes que implementación', color: '#3478F6', desc: 'Diseño claro de contexto y dependencias.' },
+      { title: 'Seguridad desde el diseño', color: '#7856FF', desc: 'Controles integrados desde el inicio.' },
+      { title: 'Automatización de lo repetible', color: '#D946EF', desc: 'Tiempo humano enfocado en criterio y análisis.' },
+      { title: 'Documentación para escalar', color: '#FFB800', desc: 'Conocimiento reutilizable como activo corporativo.' },
+      { title: 'No sobreprometer', color: '#00D4C8', desc: 'Solo ofrecemos lo que podemos respaldar.' },
+      { title: 'Diseño sostenible', color: '#3478F6', desc: 'Soluciones mantenibles más allá de una persona.' },
+      { title: 'Mejora continua', color: '#7856FF', desc: 'Revisión constante con nueva evidencia.' },
+      { title: 'Confianza construida con resultados', color: '#FFB800', desc: 'Consistencia, transparencia y ejecución.' }
+    ];
+
+    const services = [
+      {
+        id: '6.1', cat: 'gobierno', catLabel: 'Estrategia & Gobierno', accent: '#00D4C8',
+        title: 'Gobierno y Estrategia TI',
+        summary: 'Diagnóstico de madurez tecnológica, roadmaps, PMO, licenciamiento e indicadores ejecutivos.',
+        items: ['Diagnóstico de madurez tecnológica', 'Definición de roadmaps de infraestructura', 'Gobierno TI y modelos de operación', 'Diseño y acompañamiento de PMO tecnológica', 'Estructuración de indicadores y tableros ejecutivos', 'Gestión de proveedores y licenciamiento', 'Diseño y mejora de ANS/SLA'],
+        outcome: 'Mayor claridad para priorizar inversiones, controlar riesgos operativos y alinear tecnología con objetivos de negocio.'
+      },
+      {
+        id: '6.2', cat: 'seguridad', catLabel: 'Seguridad & Perímetro', accent: '#7856FF',
+        title: 'Seguridad de la Información y SGSI',
+        summary: 'Madurez SGSI, auditoría interna, matrices de riesgo ISO/IEC 27001, identidades y vulnerabilidades.',
+        items: ['Diagnóstico y madurez de SGSI', 'Diseño e implementación de controles', 'Auditoría interna de seguridad de la información', 'Matrices de riesgo y tratamiento', 'Revisión de controles ISO/IEC 27001', 'Gobierno de identidades y accesos', 'Gestión y análisis de vulnerabilidades'],
+        outcome: 'Visibilidad de riesgos, priorización de controles y una postura de seguridad más defendible y trazable.'
+      },
+      {
+        id: '6.3', cat: 'infra', catLabel: 'Infraestructura & Datos', accent: '#3478F6',
+        title: 'Infraestructura, Cloud y Continuidad',
+        summary: 'Arquitectura Microsoft Azure, migraciones a nube, Microsoft 365, AD/Entra ID y alta disponibilidad.',
+        items: ['Assessment de infraestructura', 'Arquitectura Microsoft Azure', 'Migraciones desde entornos locales a nube', 'Administración de Microsoft 365', 'Active Directory y Microsoft Entra ID', 'Windows Server, IIS y Linux', 'Alta disponibilidad, respaldo y recuperación'],
+        outcome: 'Infraestructura estable, mantenible, segura y alineada con necesidades reales de disponibilidad y crecimiento.'
+      },
+      {
+        id: '6.4', cat: 'seguridad', catLabel: 'Seguridad & Perímetro', accent: '#D946EF',
+        title: 'Seguridad Perimetral, Redes y Publicación',
+        summary: 'Firewalls Sophos y PFSense, VPN, segmentación, Cloudflare, DNS, SSL/TLS y hardening.',
+        items: ['Administración y revisión de firewalls', 'Sophos y PFSense', 'Diseño y revisión de VPN', 'Segmentación de red', 'Cloudflare, DNS y certificados', 'Revisión de exposición y hardening de publicación', 'Monitoreo de alertas y eventos'],
+        outcome: 'Reducción de superficie de exposición, mayor control del perímetro y mejor trazabilidad de acceso.'
+      },
+      {
+        id: '6.5', cat: 'infra', catLabel: 'Infraestructura & Datos', accent: '#00D4C8',
+        title: 'Bases de Datos y Gobierno Técnico',
+        summary: 'Operación y assessment de SQL Server, respaldos, desempeño, auditoría de cambios y baselines.',
+        items: ['Assessment y operación de SQL Server', 'Revisión de respaldos y recuperación', 'Análisis de disponibilidad, capacidad y desempeño', 'Gobierno de acceso a datos', 'Auditoría de cambios estructurales', 'Análisis de baseline y desviaciones', 'Apoyo a procesos de actualización'],
+        outcome: 'Mayor estabilidad, gobernabilidad y evidencia sobre el estado real de los datos y su plataforma.'
+      },
+      {
+        id: '6.6', cat: 'operacion', catLabel: 'Operación & Automatización', accent: '#FFB800',
+        title: 'Observabilidad e Incidentes',
+        summary: 'Monitoreo, centralización de logs (Promtail/Grafana), causa raíz y planes de remediación.',
+        items: ['Diseño de esquemas de monitoreo', 'Centralización y análisis de logs', 'Promtail y Grafana en escenarios aplicables', 'Indicadores operativos', 'Diagnóstico de incidentes críticos y causa raíz', 'Planes de remediación y lecciones aprendidas', 'Diseño de alertamiento y escalamiento'],
+        outcome: 'Menor tiempo de diagnóstico, mejor capacidad de respuesta y mayor aprendizaje después de cada incidente.'
+      },
+      {
+        id: '6.7', cat: 'operacion', catLabel: 'Operación & Automatización', accent: '#3478F6',
+        title: 'ITSM, Soporte y Operación',
+        summary: 'Mesas de servicio, niveles de soporte, SLA, incidentes y mejora bajo principios ITIL.',
+        items: ['Diseño o maduración de mesa de servicio', 'Definición de niveles de soporte', 'Acuerdos de Nivel de Servicio (SLA)', 'Indicadores de atención', 'Gestión de incidentes, requerimientos y problemas', 'Modelos de escalamiento y documentación operativa'],
+        outcome: 'Operación más predecible, medible y trazable.'
+      },
+      {
+        id: '6.8', cat: 'operacion', catLabel: 'Operación & Automatización', accent: '#7856FF',
+        title: 'Automatización, Datos e Información Ejecutiva',
+        summary: 'Power BI, automatización de reportes, integración de fuentes, scripting y estandarización.',
+        items: ['Power BI e indicadores ejecutivos', 'Automatización de reportes', 'Integración de fuentes de información', 'Scripts y automatización de tareas repetibles', 'Estandarización de evidencias', 'Flujos para disminuir trabajo manual'],
+        outcome: 'Menos operación repetitiva y mejores datos para tomar decisiones.'
+      },
+      {
+        id: '6.9', cat: 'seguridad', catLabel: 'Seguridad & Perímetro', accent: '#D946EF',
+        title: 'Seguridad Física y Control de Acceso',
+        summary: 'Biometría ZKTeco/BioTime, revisión de acceso físico, integración con identidades y CCTV.',
+        items: ['Biometría y plataformas de control de asistencia', 'ZKTeco y BioTime', 'Revisión de controles de acceso físico', 'Integración conceptual entre identidades físicas y lógicas', 'CCTV y apoyo a seguridad física cuando aplique'],
+        outcome: 'Mayor coherencia entre control físico, identidad y seguridad organizacional.'
+      }
+    ];
+
+    const maturityData = {
+      A: {
+        title: 'Nivel A — Capacidad consolidada',
+        badge: 'Oferta responsable',
+        color: '#00D4C8',
+        desc: 'Existe experiencia real demostrable dentro del equipo y puede ser ofertada con responsabilidad.',
+        items: ['Gobierno y estrategia TI', 'Infraestructura empresarial', 'Cloud y entornos híbridos', 'Microsoft 365 y gestión de identidades', 'Windows Server e IIS', 'Linux', 'SQL Server y operación de bases de datos', 'Seguridad de la información', 'SGSI y auditoría interna', 'Seguridad perimetral', 'Firewalls, VPN, DNS y certificados', 'Continuidad, respaldo y recuperación', 'Gestión de incidentes', 'Observabilidad y monitoreo', 'PMO y gestión de proyectos', 'ITSM, mesas de servicio y SLA', 'Power BI y automatización de reporting', 'Control de acceso físico y biometría', 'Arquitectura de soluciones empresariales']
+      },
+      B: {
+        title: 'Nivel B — Capacidad complementaria',
+        badge: 'Alcance delimitado',
+        color: '#3478F6',
+        desc: 'Existe conocimiento y experiencia parcial o transversal, pero su oferta debe delimitarse a alcances concretos y, cuando sea necesario, complementarse con aliados.',
+        items: ['AWS', 'Ethical Hacking', 'Redes Cisco y MikroTik', 'Integraciones de plataformas corporativas', 'Telefonía IP', 'CCTV y seguridad física', 'Automatización técnica y scripting', 'Gobierno de datos y trazabilidad técnica']
+      },
+      C: {
+        title: 'Nivel C — Roadmap',
+        badge: 'En desarrollo estratégico',
+        color: '#FFB800',
+        desc: 'Es una capacidad estratégica que la empresa busca desarrollar, pero no debe venderse todavía como servicio maduro.',
+        items: ['Productos propios de software', 'Automatización avanzada basada en IA', 'Servicios gestionados de observabilidad a escala', 'DevSecOps como línea madura de servicio', 'Servicios especializados de ofensiva con laboratorio propio', 'Expansión de propiedad intelectual y frameworks propios']
+      }
+    };
+
+    const steps = [
+      { n: '01', name: 'Descubrir', desc: 'Comprender el contexto, el problema, las restricciones y los objetivos.' },
+      { n: '02', name: 'Evaluar', desc: 'Construir evidencia del estado actual antes de recomendar cambios.' },
+      { n: '03', name: 'Diseñar', desc: 'Definir arquitectura, controles, prioridades y alternativas.' },
+      { n: '04', name: 'Construir', desc: 'Implementar con trazabilidad, disciplina y seguridad.' },
+      { n: '05', name: 'Validar', desc: 'Demostrar que la solución cumple el propósito previsto.' },
+      { n: '06', name: 'Gobernar', desc: 'Definir responsables, métricas, controles y mecanismos de seguimiento.' },
+      { n: '07', name: 'Evolucionar', desc: 'Medir, aprender y ajustar.' }
+    ];
+
+    const cases = [
+      { title: 'Escenario 1 — Crecimiento sin gobierno', tag: 'Gobierno TI', color: '#00D4C8', desc: 'Una empresa ha crecido en usuarios, servidores y servicios cloud, pero no cuenta con arquitectura documentada, roles claros ni indicadores. KHAKSE puede diagnosticar, priorizar riesgos y construir un roadmap de gobierno e infraestructura.' },
+      { title: 'Escenario 2 — Incertidumbre sobre cambios de base de datos', tag: 'KHALUX', color: '#FFB800', desc: 'Una organización mantiene una aplicación crítica con años de personalizaciones. Antes de actualizar necesita saber qué cambió frente a una baseline. KHALUX está siendo desarrollado precisamente para convertir esa incertidumbre en evidencia estructural reproducible.' },
+      { title: 'Escenario 3 — Migración a nube', tag: 'Microsoft Azure', color: '#3478F6', desc: 'Una empresa necesita pasar servicios locales a Microsoft Azure sin perder continuidad ni seguridad. KHAKSE puede apoyar assessment, arquitectura, planificación, migración y estabilización.' },
+      { title: 'Escenario 4 — SGSI en maduración', tag: 'ISO/IEC 27001', color: '#7856FF', desc: 'Una organización posee controles dispersos pero necesita formalizar riesgos, evidencias y responsabilidades para madurar su SGSI. KHAKSE puede acompañar el diagnóstico, priorización y organización del modelo de seguridad.' },
+      { title: 'Escenario 5 — Infraestructura crítica con incidentes recurrentes', tag: 'Observabilidad', color: '#D946EF', desc: 'La operación presenta caídas, degradación o problemas sin causa clara. KHAKSE puede apoyar diagnóstico, observabilidad, análisis de causa y diseño de controles preventivos.' }
+    ];
+
+    const contracts = [
+      { name: 'Proyecto por alcance', desc: 'Implementaciones, assessments, migraciones, auditorías y diseños con entregables definidos.' },
+      { name: 'Bolsa de horas especializada', desc: 'Acompañamiento técnico recurrente, soporte de tercer nivel, evolución o asesoría puntual.' },
+      { name: 'Servicio gestionado', desc: 'Servicio continuo con volumen suficiente, alcance, indicadores y responsabilidades claras.' },
+      { name: 'Acompañamiento estratégico', desc: 'Capacidad directiva o consultiva periódica en gobierno, infraestructura, seguridad o transformación.' },
+      { name: 'Atención de incidentes', desc: 'Intervención especializada para escenarios críticos según disponibilidad, alcance y evidencia.' }
+    ];
+
+    // Render La Cadena
+    const chainNodes = document.getElementById('chainNodes');
+    const chainDetail = document.getElementById('chainDetail');
+    function selectChain(idx) {
+      chainNodes.innerHTML = chain.map((c, i) => `
+        <button onclick="selectChain(${i})" class="chain-node ${i === idx ? 'active' : ''} p-3.5 rounded-xl bg-obsidian/60 border border-platinum/12 text-center transition-all hover:border-platinum/30">
+          <span class="block text-[10px] font-mono mb-1" style="color:${c.color};">0${c.id}</span>
+          <span class="block text-xs font-semibold text-platinum">${c.name}</span>
+        </button>
+      `).join('');
+      const current = chain[idx];
+      chainDetail.innerHTML = `
+        <div class="flex items-start gap-3">
+          <span class="w-2.5 h-2.5 rounded-full mt-1.5 shrink-0" style="background:${current.color};"></span>
+          <div>
+            <h4 class="text-sm font-semibold text-platinum">Eslabón ${current.id}: ${current.name}</h4>
+            <p class="text-xs sm:text-sm text-silver mt-1 leading-relaxed">${current.desc}</p>
+          </div>
+        </div>
+      `;
+    }
+    window.selectChain = selectChain;
+    selectChain(0);
+
+    // Render Principios
+    const principlesGrid = document.getElementById('principlesGrid');
+    principles.forEach((p, idx) => {
+      principlesGrid.innerHTML += `
+        <div class="p-4 rounded-xl bg-titanium border-khakse-subtle hover:border-platinum/25 transition-colors">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded" style="background:${p.color}20; color:${p.color};">0${idx + 1}</span>
+          </div>
+          <h4 class="text-sm font-semibold text-platinum leading-snug">${p.title}</h4>
+          <p class="text-xs text-silver mt-1 leading-relaxed">${p.desc}</p>
+        </div>
+      `;
+    });
+
+    // Render Servicios + Filtros + Modal
+    const servicesGrid = document.getElementById('servicesGrid');
+    function renderServices(filter = 'all') {
+      const list = filter === 'all' ? services : services.filter(s => s.cat === filter);
+      servicesGrid.innerHTML = list.map(s => `
+        <article class="card-titanium rounded-2xl p-6 flex flex-col justify-between cursor-pointer group" onclick="openServiceModal('${s.id}')">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-[10px] font-semibold uppercase tracking-[0.16em]" style="color:${s.accent};">${s.catLabel}</span>
+              <span class="text-xs font-mono text-silver/70">${s.id}</span>
+            </div>
+            <h3 class="font-display font-semibold text-lg text-platinum group-hover:text-clarity transition-colors leading-snug">${s.title}</h3>
+            <p class="text-xs text-silver leading-relaxed mt-2.5">${s.summary}</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-platinum/10 flex items-center justify-between text-xs">
+            <span class="text-silver">Ver alcance y resultado</span>
+            <span class="font-semibold group-hover:translate-x-1 transition-transform" style="color:${s.accent};">→</span>
+          </div>
+        </article>
+      `).join('');
+    }
+    renderServices();
+
+    document.querySelectorAll('#serviceFilters .tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#serviceFilters .tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderServices(btn.dataset.filter);
+      });
+    });
+
+    const serviceModal = document.getElementById('serviceModal');
+    const modalBody = document.getElementById('modalBody');
+    window.openServiceModal = function(id) {
+      const s = services.find(item => item.id === id);
+      if (!s) return;
+      modalBody.innerHTML = `
+        <span class="text-[11px] font-semibold uppercase tracking-[0.2em]" style="color:${s.accent};">${s.catLabel} · ${s.id}</span>
+        <h3 class="font-display font-bold text-2xl sm:text-3xl text-platinum mt-2 mb-3">${s.title}</h3>
+        <p class="text-sm text-silver leading-relaxed mb-6">${s.summary}</p>
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-platinum mb-3">Alcance principal</h4>
+        <ul class="space-y-2 mb-6">
+          ${s.items.map(i => `<li class="flex items-start gap-2.5 text-sm text-silver"><span class="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style="background:${s.accent};"></span><span>${i}</span></li>`).join('')}
+        </ul>
+        <div class="p-4 rounded-xl bg-obsidian/70 border border-platinum/12">
+          <h4 class="text-[11px] font-semibold uppercase tracking-wider mb-1.5" style="color:${s.accent};">Resultado esperado</h4>
+          <p class="text-sm text-platinum leading-relaxed">${s.outcome}</p>
+        </div>
+      `;
+      serviceModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    };
+    function closeModal() {
+      serviceModal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    serviceModal.addEventListener('click', e => { if (e.target === serviceModal) closeModal(); });
+
+    // Render Modelo de Madurez
+    const maturityPanel = document.getElementById('maturityPanel');
+    function renderMaturity(level) {
+      const d = maturityData[level];
+      maturityPanel.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <h3 class="font-display font-bold text-xl sm:text-2xl text-platinum">${d.title}</h3>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full" style="background:${d.color}22; color:${d.color}; border:1px solid ${d.color}55;">${d.badge}</span>
+        </div>
+        <p class="text-sm text-silver leading-relaxed mb-6 max-w-3xl">${d.desc}</p>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+          ${d.items.map(it => `
+            <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-obsidian/65 border border-platinum/10 text-xs text-platinum">
+              <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${d.color};"></span>
+              <span>${it}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+    renderMaturity('A');
+
+    document.querySelectorAll('.maturity-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.maturity-btn').forEach(b => {
+          b.classList.remove('border-2', 'border-clarity', 'border-trust', 'border-impact');
+          b.classList.add('border', 'border-platinum/15');
+        });
+        const lvl = btn.dataset.level;
+        const borderClass = lvl === 'A' ? 'border-clarity' : (lvl === 'B' ? 'border-trust' : 'border-impact');
+        btn.classList.remove('border', 'border-platinum/15');
+        btn.classList.add('border-2', borderClass);
+        renderMaturity(lvl);
+      });
+    });
+
+    // Render Stepper de 7 fases
+    const stepperNav = document.getElementById('stepperNav');
+    const stepperDetail = document.getElementById('stepperDetail');
+    function renderStepper(activeIdx = 0) {
+      stepperNav.innerHTML = steps.map((s, idx) => {
+        const active = idx === activeIdx;
+        return `
+          <button onclick="renderStepper(${idx})" class="flex-1 flex flex-col items-center gap-2 px-3 py-3 rounded-xl transition-all border ${active ? 'bg-titanium border-clarity text-platinum shadow-lg' : 'bg-transparent border-platinum/10 text-silver hover:text-platinum'}">
+            <span class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold ${active ? 'bg-khakse-gradient text-obsidian' : 'bg-titanium text-silver'}">${s.n}</span>
+            <span class="text-xs font-semibold tracking-wide">${s.name}</span>
+          </button>
+        `;
+      }).join('');
+      const current = steps[activeIdx];
+      stepperDetail.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-[0.2em] text-clarity">Fase ${current.n} de 07</span>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-platinum mt-1">${current.name}</h3>
+            <p class="text-sm sm:text-base text-silver mt-2 max-w-2xl leading-relaxed">${current.desc}</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="renderStepper(${Math.max(0, activeIdx - 1)})" class="px-4 py-2 rounded-lg text-xs font-semibold bg-obsidian border border-platinum/15 text-platinum hover:border-clarity disabled:opacity-40" ${activeIdx === 0 ? 'disabled' : ''}>← Anterior</button>
+            <button onclick="renderStepper(${Math.min(steps.length - 1, activeIdx + 1)})" class="px-4 py-2 rounded-lg text-xs font-semibold bg-obsidian border border-platinum/15 text-platinum hover:border-clarity disabled:opacity-40" ${activeIdx === steps.length - 1 ? 'disabled' : ''}>Siguiente →</button>
+          </div>
+        </div>
+      `;
+    }
+    window.renderStepper = renderStepper;
+    renderStepper(0);
+
+    // Render Acordeón de Casos
+    const casesAccordion = document.getElementById('casesAccordion');
+    casesAccordion.innerHTML = cases.map((c, idx) => `
+      <div class="accordion-item ${idx === 0 ? 'open' : ''} card-titanium rounded-xl overflow-hidden">
+        <button class="w-full px-5 py-4 flex items-center justify-between gap-4 text-left" onclick="toggleAccordion(this)">
+          <div class="flex items-center gap-3">
+            <span class="w-2 h-2 rounded-full shrink-0" style="background:${c.color};"></span>
+            <span class="text-sm font-semibold text-platinum">${c.title}</span>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <span class="hidden sm:inline text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full" style="background:${c.color}22; color:${c.color};">${c.tag}</span>
+            <svg class="accordion-chevron w-4 h-4 text-silver transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </div>
+        </button>
+        <div class="accordion-content">
+          <div class="px-5 pb-5 pt-2 text-xs sm:text-sm text-silver leading-relaxed border-t border-platinum/8">
+            ${c.desc}
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    window.toggleAccordion = function(btn) {
+      btn.closest('.accordion-item').classList.toggle('open');
+    };
+
+    // Render Formas de Contratación
+    document.getElementById('contractModels').innerHTML = contracts.map(c => `
+      <li class="pb-4 border-b border-platinum/8 last:border-0 last:pb-0">
+        <div class="font-semibold text-platinum text-sm">${c.name}</div>
+        <div class="text-xs text-silver mt-1 leading-relaxed">${c.desc}</div>
+      </li>
+    `).join('');
+
+    // Menú móvil
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Validación y confirmación del formulario
+    const contactForm = document.getElementById('contactForm');
+    const formError = document.getElementById('formError');
+    const formSuccess = document.getElementById('formSuccess');
+    const formSuccessText = document.getElementById('formSuccessText');
+    contactForm.addEventListener('submit', e => {
+      e.preventDefault();
+      formError.classList.add('hidden');
+      formSuccess.classList.add('hidden');
+
+      const nombre = document.getElementById('nombre').value.trim();
+      const empresa = document.getElementById('empresa').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const modalidad = document.getElementById('modalidad').value;
+      const mensaje = document.getElementById('mensaje').value.trim();
+
+      if (!nombre || !empresa || !email || !mensaje) {
+        formError.textContent = 'Por favor completa todos los campos obligatorios marcados con *.';
+        formError.classList.remove('hidden');
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        formError.textContent = 'Por favor ingresa un correo corporativo válido.';
+        formError.classList.remove('hidden');
+        return;
+      }
+
+      formSuccessText.textContent = `Gracias, ${nombre} (${empresa}). Tu solicitud sobre "${modalidad}" fue registrada correctamente.`;
+      formSuccess.classList.remove('hidden');
+      contactForm.reset();
+    });
+
+    // Animaciones reveal en scroll
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('is-visible');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
